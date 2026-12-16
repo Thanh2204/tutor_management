@@ -1,0 +1,410 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// 1. Users — Chỉ dành cho gia sư (Admin/Teacher), không có tài khoản học sinh
+model User {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  fullName    String
+  displayName String   @default("Cô Mai")
+  schoolYear  String   @default("2025–2026")
+  role        String   @default("TUTOR")
+  preferences String   @default("{}")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 2. Courses — Chương trình học (Toán 10 - Kết nối tri thức với cuộc sống)
+model Course {
+  id          String     @id @default(cuid())
+  code        String     @unique
+  name        String
+  textbook    String
+  grade       Int        @default(11)
+  description String     @default("")
+  semesters   Semester[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+// 3. Semesters — Học kỳ I (Tập 1) & Học kỳ II (Tập 2)
+model Semester {
+  id          String    @id @default(cuid())
+  courseId    String
+  course      Course    @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  code        String    @unique
+  name        String
+  volumeName  String    // "Tập 1" | "Tập 2"
+  subtitle    String    @default("")
+  orderIndex  Int
+  chapters    Chapter[]
+  exams       Exam[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// 4. Chapters — Chương học & Chuyên đề bổ trợ
+model Chapter {
+  id          String    @id @default(cuid())
+  semesterId  String
+  semester    Semester  @relation(fields: [semesterId], references: [id], onDelete: Cascade)
+  code        String    @unique
+  romanNumber String    // "I", "II", ..., "IX", "TN1", "BĐ"
+  title       String
+  description String    @default("")
+  isOfficial  Boolean   @default(true)
+  category    String    @default("OFFICIAL") // OFFICIAL | EXPERIENCE | SUPPLEMENTARY | YEAR_REVIEW
+  domain      String    @default("Đại số & Giải tích") // Đại số & Giải tích | Hình học | Thống kê & Xác suất | Hoạt động trải nghiệm | Chuyên đề học tập
+  orderIndex  Int
+  lessons     Lesson[]
+  assessments StudentAssessment[]
+  references  ReferenceMaterial[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// 5. Lessons — Bài học chi tiết
+model Lesson {
+  id                String             @id @default(cuid())
+  chapterId         String
+  chapter           Chapter            @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  code              String             @unique // e.g. T10-HK1-C1-B01
+  lessonNumber      String             // "Bài 1", "Bài 2", "Ôn chương I", "CĐ 1"
+  title             String
+  summary           String             @default("")
+  isOfficial        Boolean            @default(true)
+  lessonKind        String             @default("OFFICIAL") // OFFICIAL | CHAPTER_REVIEW | EXPERIENCE | SUPPLEMENTARY
+  status            String             @default("DRAFT") // NOT_STARTED | DRAFT | READY
+  estimatedPeriods  Int                @default(2)
+  orderIndex        Int
+  objectives        String             @default("[]") // JSON string[]
+  keyKnowledge      String             @default("[]") // JSON string[]
+  importantFormulas String             @default("[]") // JSON {name, latex, note}[]
+  commonMistakes    String             @default("[]") // JSON {mistake, correction}[]
+  prerequisites     String             @default("[]") // JSON string[]
+  relatedLessons    String             @default("[]") // JSON string[]
+  tutorNotes        String             @default("")
+  knowledgeContents KnowledgeContent[]
+  mathTypes         MathType[]
+  questions         Question[]
+  teachingMaterials TeachingMaterial[]
+  lessonPlans       LessonPlan[]
+  studyRecords      StudyRecord[]
+  studySchedules    StudySchedule[]
+  references        ReferenceMaterial[]
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+}
+
+// 6. KnowledgeContents — Nội dung lý thuyết, sơ đồ tư duy, ví dụ minh họa, mẹo giải nhanh
+model KnowledgeContent {
+  id          String   @id @default(cuid())
+  lessonId    String
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  sectionType String   // THEORY | FORMULA_TABLE | MINDMAP | EXAMPLE | TIPS | DISTINCTION | VISUAL
+  title       String
+  content     String   // Markdown + KaTeX
+  metadata    String   @default("{}") // JSON cho sơ đồ tư duy / đồ thị / bảng
+  tutorNote   String   @default("")
+  orderIndex  Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 7. MathTypes — Hệ thống dạng toán trong từng bài học
+model MathType {
+  id               String     @id @default(cuid())
+  lessonId         String
+  lesson           Lesson     @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  code             String     @unique
+  name             String
+  recognitionSigns String     @default("") // Dấu hiệu nhận biết
+  method           String     @default("") // Phương pháp giải
+  formulas         String     @default("[]") // JSON string[] (KaTeX)
+  solvingSteps     String     @default("[]") // JSON string[]
+  basicExample     String     @default("{}") // JSON {problem, solution}
+  appliedExample   String     @default("{}") // JSON {problem, solution}
+  advancedExample  String     @default("{}") // JSON {problem, solution}
+  tips             String     @default("") // Mẹo giải nhanh, nhận diện & kinh nghiệm
+  commonMistakes   String     @default("") // Lỗi sai thường gặp & cách khắc phục
+  difficultyScope  String     @default("Nhận biết – Vận dụng")
+  orderIndex       Int        @default(0)
+  questions        Question[]
+  assessments      StudentAssessment[]
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+}
+
+// 8. Questions — Ngân hàng bài tập dùng chung cho Luyện tập & Đề thi
+model Question {
+  id                 String                @id @default(cuid())
+  code               String                @unique
+  lessonId           String
+  lesson             Lesson                @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  mathTypeId         String?
+  mathType           MathType?             @relation(fields: [mathTypeId], references: [id], onDelete: SetNull)
+  content            String                // Nội dung đề bài (hỗ trợ KaTeX)
+  imageUrl           String?
+  difficulty         String                @default("THONG_HIEU") // NHAN_BIET | THONG_HIEU | VAN_DUNG | VAN_DUNG_CAO
+  questionType       String                @default("TRAC_NGHIEM") // TRAC_NGHIEM | DUNG_SAI | TRA_LOI_NGAN | DIEN_KET_QUA | DIEN_KHUYET | TU_LUAN | THUC_TE | CHUNG_MINH | TIM_LOI_SAI | HOAN_THIEN
+  correctAnswer      String                @default("")
+  stepByStepSolution String                @default("") // Lời giải từng bước
+  appliedFormulas    String                @default("[]") // JSON string[]
+  solvingMethod      String                @default("")
+  distractorAnalysis String                @default("") // Phân tích các phương án sai
+  estimatedMinutes   Int                   @default(3)
+  source             String                @default("SGK Toán 11 KNTT")
+  sourceUrl          String                @default("")
+  isSystemAuthored   Boolean               @default(true)
+  aiStatus           String                @default("APPROVED") // DRAFT | PENDING_REVIEW | APPROVED | REJECTED
+  errorNote          String                @default("")
+  tutorNote          String                @default("")
+  tags               String                @default("[]") // JSON string[]
+  isImportant        Boolean               @default(false)
+  isFavorite         Boolean               @default(false)
+  isVerified         Boolean               @default(true)
+  answers            Answer[]
+  exerciseSets       ExerciseSetQuestion[]
+  exams              ExamQuestion[]
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+}
+
+// 9. Answers — Các phương án trả lời của câu hỏi
+model Answer {
+  id          String   @id @default(cuid())
+  questionId  String
+  question    Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  label       String   // "A", "B", "C", "D" hoặc "a", "b", "c", "d"
+  content     String
+  isCorrect   Boolean  @default(false)
+  explanation String   @default("")
+  orderIndex  Int      @default(0)
+}
+
+// 10. ExerciseSets — Bộ luyện tập (theo bài, dạng toán, trộn nhiều chủ đề)
+model ExerciseSet {
+  id               String                @id @default(cuid())
+  code             String                @unique
+  title            String
+  mode             String                @default("BY_LESSON") // BY_LESSON | BY_MATH_TYPE | MIXED | REMEDIAL
+  description      String                @default("")
+  config           String                @default("{}") // JSON cấu hình tỷ lệ chương/độ khó
+  estimatedMinutes Int                   @default(45)
+  totalPoints      Float                 @default(10)
+  status           String                @default("READY") // DRAFT | READY
+  studentId        String?
+  student          Student?              @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  questions        ExerciseSetQuestion[]
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+}
+
+// 11. ExerciseSetQuestions — Liên kết N-N câu hỏi trong bộ luyện tập
+model ExerciseSetQuestion {
+  id            String      @id @default(cuid())
+  exerciseSetId String
+  exerciseSet   ExerciseSet @relation(fields: [exerciseSetId], references: [id], onDelete: Cascade)
+  questionId    String
+  question      Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  orderIndex    Int         @default(0)
+  points        Float       @default(1)
+
+  @@unique([exerciseSetId, questionId])
+}
+
+// 12. Exams — Đề ôn tập, đề kiểm tra, đề thi
+model Exam {
+  id              String         @id @default(cuid())
+  code            String         @unique
+  title           String
+  examType        String         @default("15_PHUT") // THUONG_XUYEN | 15_PHUT | GIUA_HK1 | CUOI_HK1 | GIUA_HK2 | CUOI_HK2 | CUOI_NAM | CHUONG
+  schoolYear      String         @default("2025–2026")
+  semesterId      String?
+  semester        Semester?      @relation(fields: [semesterId], references: [id], onDelete: SetNull)
+  variantCode     String         @default("101")
+  durationMinutes Int            @default(45)
+  totalPoints     Float          @default(10)
+  matrixConfig    String         @default("{}") // JSON ma trận đề
+  source          String         @default("Tự soạn")
+  difficultyLevel String         @default("TRUNG_BINH_KHA")
+  status          String         @default("DRAFT") // DRAFT | REVIEW | READY
+  questions       ExamQuestion[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+// 13. ExamQuestions — Liên kết N-N câu hỏi trong đề thi
+model ExamQuestion {
+  id         String   @id @default(cuid())
+  examId     String
+  exam       Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  orderIndex Int      @default(0)
+  points     Float    @default(0.5)
+
+  @@unique([examId, questionId])
+}
+
+// 14. ExamTemplates — Mẫu cấu trúc / ma trận đề thi lưu lại
+model ExamTemplate {
+  id              String   @id @default(cuid())
+  name            String
+  examType        String
+  durationMinutes Int      @default(45)
+  totalPoints     Float    @default(10)
+  matrixConfig    String   @default("{}") // JSON
+  description     String   @default("")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// 15. Students — Hồ sơ học sinh (quản lý nội bộ bởi gia sư, KHÔNG có login)
+model Student {
+  id            String              @id @default(cuid())
+  fullName      String
+  className     String              // "10A1", "10A2"...
+  contactInfo   String              @default("")
+  parentContact String              @default("")
+  startDate     DateTime            @default(now())
+  learningGoal  String              @default("")
+  currentLevel  String              @default("Khá") // Yếu | Trung bình | Khá | Giỏi
+  needsAttention Boolean            @default(false)
+  attentionTag  String              @default("") // e.g. "Vectơ", "Bất phương trình"
+  attentionNote String              @default("")
+  notes         String              @default("")
+  studyRecords  StudyRecord[]
+  assessments   StudentAssessment[]
+  schedules     StudySchedule[]
+  exerciseSets  ExerciseSet[]
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+}
+
+// 16. StudyRecords — Nhật ký buổi học của học sinh
+model StudyRecord {
+  id              String   @id @default(cuid())
+  studentId       String
+  student         Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lessonId        String?
+  lesson          Lesson?  @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  studyDate       DateTime
+  durationMinutes Int      @default(90)
+  taughtContent   String   @default("")
+  completedWork   String   @default("")
+  weakPoints      String   @default("")
+  tutorFeedback   String   @default("")
+  homeworkToDo    String   @default("")
+  nextSessionPlan String   @default("")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// 17. StudentAssessments — Điểm kiểm tra & phân tích năng lực theo chương/dạng toán
+model StudentAssessment {
+  id             String    @id @default(cuid())
+  studentId      String
+  student        Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  chapterId      String?
+  chapter        Chapter?  @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  mathTypeId     String?
+  mathType       MathType? @relation(fields: [mathTypeId], references: [id], onDelete: SetNull)
+  title          String
+  assessmentDate DateTime  @default(now())
+  score          Float
+  maxScore       Float     @default(10)
+  correctCount   Int       @default(0)
+  totalCount     Int       @default(0)
+  mistakeNotes   String    @default("")
+  rating         String    @default("Khá") // Tốt | Khá | Cần cải thiện | Cần ôn tập
+  createdAt      DateTime  @default(now())
+}
+
+// 18. StudySchedules — Lịch dạy & kế hoạch giảng dạy
+model StudySchedule {
+  id              String   @id @default(cuid())
+  studentId       String
+  student         Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lessonId        String?
+  lesson          Lesson?  @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  title           String
+  scheduledDate   DateTime
+  startTime       String   // "16:00"
+  durationMinutes Int      @default(60)
+  status          String   @default("UPCOMING") // UPCOMING | COMPLETED | CANCELLED
+  accentColor     String   @default("sky") // sky | purple | slate | amber
+  notes           String   @default("")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// 19. TeachingMaterials — Tài liệu bài giảng xuất DOCX / PDF / PPTX
+model TeachingMaterial {
+  id           String   @id @default(cuid())
+  lessonId     String
+  lesson       Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  title        String
+  format       String   // DOCX | PDF | PPTX | SLIDE
+  templateName String   @default("Chuẩn SGK")
+  scope        String   @default("FULL_LESSON")
+  filePath     String   @default("")
+  createdAt    DateTime @default(now())
+}
+
+// 20. LessonPlans — Giáo án bài dạy
+model LessonPlan {
+  id        String   @id @default(cuid())
+  lessonId  String
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  title     String
+  content   String   // Markdown + KaTeX
+  duration  Int      @default(90)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 21. AIConversations — Lịch sử hội thoại với AI Teaching Assistant
+model AIConversation {
+  id        String   @id @default(cuid())
+  title     String
+  taskType  String   @default("GENERAL") // LESSON_PLAN | SUMMARY | EXERCISE | EXAM | EXPLAIN | ERROR_ANALYSIS
+  messages  String   @default("[]") // JSON {role, content, timestamp}[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 22. PersonalDocuments — Kho tài liệu cá nhân của gia sư
+model PersonalDocument {
+  id          String   @id @default(cuid())
+  title       String
+  category    String   @default("Tài liệu giảng dạy")
+  fileType    String   @default("DOCX")
+  fileSize    String   @default("0 KB")
+  filePath    String   @default("")
+  description String   @default("")
+  tags        String   @default("[]")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 23. ReferenceMaterials — Nguồn tài liệu tham khảo công khai, uy tín cho từng chương/bài Toán 11
+model ReferenceMaterial {
+  id          String   @id @default(cuid())
+  chapterId   String?
+  chapter     Chapter? @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  lessonId    String?
+  lesson      Lesson?  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  title       String
+  sourceName  String   // VD: NXB Giáo dục, Toanmath, VietJack, Loigiaihay, VnDoc
+  url         String
+  materialType String  @default("THEORY") // THEORY | WORKSHEET | EXAM | SPECIAL_TOPIC
+  description String   @default("")
+  createdAt   DateTime @default(now())
+}

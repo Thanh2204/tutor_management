@@ -1,0 +1,16 @@
+// Schema sẵn sàng chuyển đổi sang PostgreSQL / Supabase
+// Hướng dẫn: Khi kết nối Supabase, chỉ cần đổi provider thành "postgresql",
+// cấu hình DATABASE_URL (connection pooler) và DIRECT_URL trong .env rồi chạy `npx prisma db push`.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// Toàn bộ 22 model giống hệt prisma/schema.prisma
+// Sao chép phần models từ prisma/schema.prisma khi migrate lên Supabase PostgreSQL.
