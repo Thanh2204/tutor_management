@@ -152,7 +152,9 @@ export function PresentationModal({ open, onClose, slides }: PresentationModalPr
                       <MathFormula latex={f.latex} displayMode />
                     </div>
                     {f.note && (
-                      <p className="mt-1 text-[13px] opacity-75">{f.note}</p>
+                      <p className="mt-1 text-[13px] opacity-75">
+                        <MathText text={f.note} />
+                      </p>
                     )}
                   </div>
                 ))}

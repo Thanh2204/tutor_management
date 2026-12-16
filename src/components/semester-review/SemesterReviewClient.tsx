@@ -713,7 +713,8 @@ export function SemesterReviewClient({
                                           <div className="mt-2.5 flex items-start gap-1.5 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
                                             <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                                             <span>
-                                              <strong>Lưu ý giảng dạy:</strong> {kc.tutorNote}
+                                              <strong>Lưu ý giảng dạy:</strong>{" "}
+                                              <MathText text={kc.tutorNote} />
                                             </span>
                                           </div>
                                         )}
@@ -736,7 +737,7 @@ export function SemesterReviewClient({
                                         className="rounded-xl border border-slate-200/70 bg-white p-3 text-xs"
                                       >
                                         <div className="font-semibold text-[#123b6d]">
-                                          {mt.name}
+                                          <MathText text={mt.name} />
                                         </div>
                                         {mt.method && (
                                           <div className="mt-1 text-slate-600 line-clamp-2">

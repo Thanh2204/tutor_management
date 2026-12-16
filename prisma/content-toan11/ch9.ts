@@ -7,7 +7,7 @@ export const CH9_MATH_TYPES: RichMathTypeSeed[] = [
     code: "MT-B31-01",
     name: "Tính đạo hàm bằng định nghĩa và bài toán vận tốc tức thời",
     recognitionSigns: "Yêu cầu dùng định nghĩa tính f'(x₀) bằng giới hạn, hoặc cho phương trình chuyển động s(t) hỏi vận tốc tức thời v(t₀).",
-    method: "Tính lim_{x→x₀} [f(x) - f(x₀)]/(x - x₀) (khử 0/0); vận tốc tức thời tại t₀ là v(t₀) = s'(t₀).",
+    method: "Tính $\\lim_{x\\to x_0}$ [f(x) - f(x₀)]/(x - x₀) (khử 0/0); vận tốc tức thời tại t₀ là v(t₀) = s'(t₀).",
     formulas: ["f'(x_0) = \\lim_{x\\to x_0}\\frac{f(x)-f(x_0)}{x-x_0}", "v(t_0) = s'(t_0)"],
     solvingSteps: [
       "Bước 1: Lập tỉ số [f(x) - f(x₀)]/(x - x₀) và rút gọn nhân tử (x - x₀).",
@@ -66,7 +66,7 @@ export const CH9_MATH_TYPES: RichMathTypeSeed[] = [
     lessonCode: "T11-HK2-C9-B32",
     code: "MT-B32-03",
     name: "Tính đạo hàm hàm hợp (lượng giác, căn thức, mũ, lôgarit) và giải phương trình/BPT f'(x) = 0",
-    recognitionSigns: "Hàm có dạng sin(u), cos(u), √u, e^u, a^u, ln(u), log_a(u) hoặc yêu cầu giải f'(x) ≥ 0.",
+    recognitionSigns: "Hàm có dạng sin(u), cos(u), √u, $e^u$, $a^u$, ln(u), $\\log_a$(u) hoặc yêu cầu giải f'(x) ≥ 0.",
     method: "Dùng quy tắc dây chuyền (f(u))' = f'(u)·u'; sau đó giải phương trình/bất phương trình theo f'(x).",
     formulas: ["(\\sqrt{u})' = \\frac{u'}{2\\sqrt{u}}", "(e^u)' = u'e^u", "(\\ln u)' = \\frac{u'}{u}"],
     solvingSteps: [
@@ -78,8 +78,8 @@ export const CH9_MATH_TYPES: RichMathTypeSeed[] = [
       problem: "Tính đạo hàm của $y = \\ln(x^2 + 1) + \\sqrt{3x + 2}$.",
       solution: "$y' = \\frac{2x}{x^2 + 1} + \\frac{3}{2\\sqrt{3x + 2}}$.",
     },
-    tips: "Với hàm y = (a^x)' nhớ NHÂN ln a; với (log_a x)' nhớ CHIA ln a ở mẫu!",
-    commonMistakes: "Quên nhân u' khi tính đạo hàm hàm hợp (VD: (e^{2x})' = e^{2x} thay vì 2e^{2x}).",
+    tips: "Với hàm y = ($a^x$)' nhớ NHÂN ln a; với ($\\log_a$ x)' nhớ CHIA ln a ở mẫu!",
+    commonMistakes: "Quên nhân u' khi tính đạo hàm hàm hợp (VD: ($e^{2x}$)' = $e^{2x}$ thay vì 2$e^{2x}$).",
     difficultyScope: "Thông hiểu – Vận dụng",
   },
 

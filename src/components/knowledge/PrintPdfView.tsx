@@ -165,7 +165,9 @@ export function PrintPdfView({
                       </p>
                       <ul className="list-disc space-y-1 pl-5">
                         {lesson.objectives.map((o, i) => (
-                          <li key={i}>{o}</li>
+                          <li key={i}>
+                            <MathText text={o} />
+                          </li>
                         ))}
                       </ul>
                     </div>
@@ -184,7 +186,11 @@ export function PrintPdfView({
                           <div key={i} className="rounded-lg bg-white p-3">
                             <p className="text-[12px] font-bold text-slate-700">{f.name}</p>
                             <MathFormula latex={f.latex} displayMode />
-                            {f.note && <p className="text-[11px] text-slate-500">{f.note}</p>}
+                            {f.note && (
+                              <p className="text-[11px] text-slate-500">
+                                <MathText text={f.note} />
+                              </p>
+                            )}
                           </div>
                         ))}
                       </div>
@@ -210,8 +216,9 @@ export function PrintPdfView({
                       <ul className="space-y-1.5 text-[13px]">
                         {lesson.commonMistakes.map((m, i) => (
                           <li key={i}>
-                            <strong className="text-rose-800">Lỗi:</strong> {m.mistake} →{" "}
-                            <strong>Khắc phục:</strong> {m.correction}
+                            <strong className="text-rose-800">Lỗi:</strong>{" "}
+                            <MathText text={m.mistake} /> → <strong>Khắc phục:</strong>{" "}
+                            <MathText text={m.correction} />
                           </li>
                         ))}
                       </ul>
@@ -231,16 +238,17 @@ export function PrintPdfView({
                   {lesson.mathTypes.map((mt, idx) => (
                     <div key={mt.id} className="space-y-2 rounded-xl border border-slate-200 p-4">
                       <p className="text-[15px] font-bold" style={{ color: primary }}>
-                        Dạng {idx + 1}: {mt.name}
+                        Dạng {idx + 1}: <MathText text={mt.name} />
                       </p>
                       {mt.recognitionSigns && (
                         <p>
-                          <strong>Dấu hiệu nhận biết:</strong> {mt.recognitionSigns}
+                          <strong>Dấu hiệu nhận biết:</strong>{" "}
+                          <MathText text={mt.recognitionSigns} />
                         </p>
                       )}
                       {mt.method && (
                         <p>
-                          <strong>Phương pháp giải:</strong> {mt.method}
+                          <strong>Phương pháp giải:</strong> <MathText text={mt.method} />
                         </p>
                       )}
                       {mt.solvingSteps.length > 0 && (

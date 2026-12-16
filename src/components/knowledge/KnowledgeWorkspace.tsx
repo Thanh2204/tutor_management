@@ -908,7 +908,11 @@ export function KnowledgeWorkspace({
                                     2. Dấu hiệu nhận biết
                                   </p>
                                   <p className="mt-1.5 text-slate-700">
-                                    {mt.recognitionSigns || "Chưa cập nhật"}
+                                    {mt.recognitionSigns ? (
+                                      <MathText text={mt.recognitionSigns} />
+                                    ) : (
+                                      "Chưa cập nhật"
+                                    )}
                                   </p>
                                 </div>
                                 <div className="rounded-xl bg-[#f7f9fc] p-4">
@@ -916,7 +920,11 @@ export function KnowledgeWorkspace({
                                     3. Phương pháp giải
                                   </p>
                                   <p className="mt-1.5 text-slate-700">
-                                    {mt.method || "Chưa cập nhật"}
+                                    {mt.method ? (
+                                      <MathText text={mt.method} />
+                                    ) : (
+                                      "Chưa cập nhật"
+                                    )}
                                   </p>
                                 </div>
                               </div>

@@ -7,12 +7,12 @@ export const CH5_MATH_TYPES: RichMathTypeSeed[] = [
     code: "MT-B15-01",
     name: "Tính giới hạn dãy số phân thức hữu tỉ và chứa căn thức",
     recognitionSigns: "Tính lim của phân thức P(n)/Q(n) hoặc biểu thức chứa √(an² + bn + c) khi n → +∞.",
-    method: "Chia cả tử và mẫu cho lũy thừa bậc cao nhất của n ở mẫu (với căn thì đưa n^k ra ngoài căn vì n > 0).",
+    method: "Chia cả tử và mẫu cho lũy thừa bậc cao nhất của n ở mẫu (với căn thì đưa $n^k$ ra ngoài căn vì n > 0).",
     formulas: ["\\lim_{n\\to+\\infty}\\frac{a_kn^k + \\dots}{b_kn^k + \\dots} = \\frac{a_k}{b_k}"],
     solvingSteps: [
       "Bước 1: So sánh bậc cao nhất của tử và mẫu.",
-      "Bước 2: Chia cả tử và mẫu cho n^k (bậc cao nhất của mẫu).",
-      "Bước 3: Dùng lim(1/n^m) = 0 để suy ra kết quả.",
+      "Bước 2: Chia cả tử và mẫu cho $n^k$ (bậc cao nhất của mẫu).",
+      "Bước 3: Dùng lim(1/$n^m$) = 0 để suy ra kết quả.",
     ],
     basicExample: {
       problem: "Tính $\\lim\\frac{3n^2 - 5n + 1}{2n^2 + n - 4}$.",
@@ -30,7 +30,7 @@ export const CH5_MATH_TYPES: RichMathTypeSeed[] = [
     method: "Chia cả tử và mẫu cho lũy thừa có cơ số lớn nhất; với tổng vô hạn áp dụng S = u₁/(1 - q) (|q| < 1).",
     formulas: ["\\lim q^n = 0\\;(|q|<1)", "S = \\frac{u_1}{1 - q}\\;(|q|<1)"],
     solvingSteps: [
-      "Bước 1: Đưa các lũy thừa về cùng số mũ n (VD: 3^{n+1} = 3·3^n).",
+      "Bước 1: Đưa các lũy thừa về cùng số mũ n (VD: $3^{n+1} = 3 \\cdot 3^n$).",
       "Bước 2: Chia tử và mẫu cho cơ số lớn nhất để các phân số còn lại có cơ số < 1 tiến về 0.",
     ],
     basicExample: {
@@ -41,8 +41,8 @@ export const CH5_MATH_TYPES: RichMathTypeSeed[] = [
       problem: "Viết số thập phân vô hạn tuần hoàn $0,333\\dots = 0,(3)$ dưới dạng phân số.",
       solution: "$0,(3) = \\frac{3}{10} + \\frac{3}{100} + \\dots$ là tổng CSN lùi vô hạn với $u_1 = \\frac{3}{10}, q = \\frac{1}{10} \\Rightarrow S = \\frac{3/10}{1 - 1/10} = \\frac{1}{3}$.",
     },
-    tips: "Mọi số hạng dạng a^{n+k} tách ngay thành a^k · a^n trước khi chia cho cơ số lớn nhất!",
-    commonMistakes: "Nhầm 2^{n+1} thành 2^n + 1.",
+    tips: "Mọi số hạng dạng $a^{n+k}$ tách ngay thành $a^k$ · $a^n$ trước khi chia cho cơ số lớn nhất!",
+    commonMistakes: "Nhầm $2^{n+1}$ thành $2^n$ + 1.",
     difficultyScope: "Thông hiểu – Vận dụng",
   },
 
@@ -93,8 +93,8 @@ export const CH5_MATH_TYPES: RichMathTypeSeed[] = [
     code: "MT-B17-01",
     name: "Xét tính liên tục và tìm tham số m để hàm số liên tục tại một điểm",
     recognitionSigns: "Cho hàm số xác định bởi 2 công thức (x ≠ x₀ và x = x₀, hoặc x ≥ x₀ và x < x₀), yêu cầu xét liên tục hoặc tìm m.",
-    method: "Tính lim_{x→x₀} f(x) (hoặc lim trái và lim phải) và f(x₀), rồi giải phương trình lim = f(x₀).",
-    formulas: "\\lim_{x\\to x_0^+} f(x) = \\lim_{x\\to x_0^-} f(x) = f(x_0)".split("||"),
+    method: "Tính $\\lim_{x\\to x_0}$ f(x) (hoặc lim trái và lim phải) và f(x₀), rồi giải phương trình lim = f(x₀).",
+    formulas: "\\lim_{x\\to $x_0^+$} f(x) = \\lim_{x\\to $x_0^-$} f(x) = f($x_0$)".split("||"),
     solvingSteps: [
       "Bước 1: Tính f(x₀) theo nhánh chứa dấu '='.",
       "Bước 2: Tính giới hạn khi x → x₀ (khử 0/0 nếu cần).",

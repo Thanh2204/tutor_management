@@ -399,7 +399,9 @@ export function LessonDetailClient({ lesson: initial }: { lesson: LessonDetailDa
       {/* 1. Tổng quan bài học */}
       {lesson.summary && (
         <section className="tutor-card p-5">
-          <p className="text-[14px] leading-relaxed text-slate-700">{lesson.summary}</p>
+          <p className="text-[14px] leading-relaxed text-slate-700">
+            <MathText text={lesson.summary} />
+          </p>
         </section>
       )}
 
@@ -413,7 +415,7 @@ export function LessonDetailClient({ lesson: initial }: { lesson: LessonDetailDa
             {lesson.objectives.map((obj, i) => (
               <li key={i} className="flex items-start gap-2.5">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#38a3e8]" />
-                <span>{obj}</span>
+                <MathText text={obj} />
               </li>
             ))}
           </ul>
@@ -457,7 +459,11 @@ export function LessonDetailClient({ lesson: initial }: { lesson: LessonDetailDa
                 <div className="mt-2 overflow-x-auto pb-1 text-[15px] text-slate-900">
                   <MathFormula latex={f.latex} displayMode />
                 </div>
-                {f.note && <p className="mt-1 text-[12px] text-slate-500">{f.note}</p>}
+                {f.note && (
+                  <p className="mt-1 text-[12px] text-slate-500">
+                    <MathText text={f.note} />
+                  </p>
+                )}
               </div>
             ))}
           </div>
@@ -505,7 +511,9 @@ export function LessonDetailClient({ lesson: initial }: { lesson: LessonDetailDa
                         D{idx + 1}
                       </span>
                       <div>
-                        <p className="text-[15px] font-bold text-slate-900">{mt.name}</p>
+                        <p className="text-[15px] font-bold text-slate-900">
+                          <MathText text={mt.name} />
+                        </p>
                         <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11.5px] text-slate-500">
                           <span className="rounded bg-white px-2 py-0.5 font-semibold text-[#0284c7]">
                             {mt.difficultyScope}
@@ -529,13 +537,17 @@ export function LessonDetailClient({ lesson: initial }: { lesson: LessonDetailDa
                           <p className="text-[11.5px] font-bold text-[#123b6d] uppercase">
                             Dấu hiệu nhận biết
                           </p>
-                          <p className="mt-1 text-slate-700">{mt.recognitionSigns}</p>
+                          <p className="mt-1 text-slate-700">
+                            <MathText text={mt.recognitionSigns} />
+                          </p>
                         </div>
                         <div className="rounded-xl bg-[#f7f9fc] p-4">
                           <p className="text-[11.5px] font-bold text-[#123b6d] uppercase">
                             Phương pháp giải tổng quát
                           </p>
-                          <p className="mt-1 text-slate-700">{mt.method}</p>
+                          <p className="mt-1 text-slate-700">
+                            <MathText text={mt.method} />
+                          </p>
                         </div>
                       </div>
 
@@ -575,7 +587,9 @@ export function LessonDetailClient({ lesson: initial }: { lesson: LessonDetailDa
                               <Sparkles className="h-4 w-4 text-amber-600" />
                               Tips giải nhanh & kinh nghiệm
                             </p>
-                            <p className="text-amber-950">{mt.tips}</p>
+                            <p className="text-amber-950">
+                              <MathText text={mt.tips} />
+                            </p>
                           </div>
                         )}
                         {mt.commonMistakes && (
@@ -584,7 +598,9 @@ export function LessonDetailClient({ lesson: initial }: { lesson: LessonDetailDa
                               <AlertTriangle className="h-4 w-4 text-rose-600" />
                               Lỗi sai thường gặp
                             </p>
-                            <p className="text-rose-950">{mt.commonMistakes}</p>
+                            <p className="text-rose-950">
+                              <MathText text={mt.commonMistakes} />
+                            </p>
                           </div>
                         )}
                       </div>
@@ -828,7 +844,11 @@ export function LessonDetailClient({ lesson: initial }: { lesson: LessonDetailDa
             <h2 className="text-[16px] font-bold">Ghi chú giảng dạy của gia sư</h2>
           </div>
           <p className="rounded-xl bg-[#f3e8ff]/50 p-4 text-[14px] leading-relaxed text-slate-700">
-            {lesson.tutorNotes || "Chưa có ghi chú riêng. Bấm 'Chỉnh sửa bài học' để bổ sung."}
+            {lesson.tutorNotes ? (
+              <MathText text={lesson.tutorNotes} />
+            ) : (
+              "Chưa có ghi chú riêng. Bấm 'Chỉnh sửa bài học' để bổ sung."
+            )}
           </p>
         </section>
       </div>

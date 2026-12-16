@@ -224,14 +224,14 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
               "Xét được tính tăng, giảm và tính bị chặn của dãy số.",
             ],
             keyKnowledge: [
-              "Dãy tăng: u_{n+1} - u_n > 0 ∀n ≥ 1 (hoặc u_{n+1}/u_n > 1 khi u_n > 0).",
-              "Dãy bị chặn khi đồng thời bị chặn trên và bị chặn dưới: m ≤ u_n ≤ M ∀n ≥ 1.",
+              "Dãy tăng: $u_{n+1} - u_n$ > 0 ∀n ≥ 1 (hoặc $\\frac{u_{n+1}}{u_n}$ > 1 khi $u_n$ > 0).",
+              "Dãy bị chặn khi đồng thời bị chặn trên và bị chặn dưới: m ≤ $u_n$ ≤ M ∀n ≥ 1.",
             ],
             importantFormulas: [
               { name: "Xét tính đơn điệu", latex: "u_{n+1} - u_n > 0 \\Rightarrow \\text{dãy tăng};\\qquad u_{n+1} - u_n < 0 \\Rightarrow \\text{dãy giảm}" },
             ],
             commonMistakes: [
-              { mistake: "Chỉ kiểm tra u_2 > u_1 rồi kết luận ngay dãy số tăng.", correction: "Phải chứng minh bất đẳng thức đúng với MỌI n ∈ ℕ*." },
+              { mistake: "Chỉ kiểm tra $u_2$ > $u_1$ rồi kết luận ngay dãy số tăng.", correction: "Phải chứng minh bất đẳng thức đúng với MỌI n ∈ ℕ*." },
             ],
             prerequisites: ["Hàm số (Toán 10)"],
             relatedLessons: ["T11-HK1-C2-B06", "T11-HK1-C2-B07"],
@@ -241,17 +241,17 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
             code: "T11-HK1-C2-B06",
             lessonNumber: "Bài 6",
             title: "Cấp số cộng",
-            summary: "Định nghĩa cấp số cộng, công sai d, công thức số hạng tổng quát u_n, tính chất 3 số hạng liên tiếp và tổng n số hạng đầu S_n.",
+            summary: "Định nghĩa cấp số cộng, công sai d, công thức số hạng tổng quát $u_n$, tính chất 3 số hạng liên tiếp và tổng n số hạng đầu $S_n$.",
             isOfficial: true,
             lessonKind: "OFFICIAL",
             status: "READY",
             estimatedPeriods: 3,
             objectives: [
-              "Nhận biết cấp số cộng và tìm số hạng đầu u_1, công sai d từ hệ phương trình.",
-              "Vận dụng công thức u_n và S_n giải các bài toán đại số và thực tế.",
+              "Nhận biết cấp số cộng và tìm số hạng đầu $u_1$, công sai d từ hệ phương trình.",
+              "Vận dụng công thức $u_n$ và $S_n$ giải các bài toán đại số và thực tế.",
             ],
             keyKnowledge: [
-              "u_{n+1} = u_n + d với d không đổi.",
+              "$u_{n+1} = u_n + d$ với d không đổi.",
               "Ba số a, b, c lập thành cấp số cộng ⇔ a + c = 2b.",
             ],
             importantFormulas: [
@@ -259,27 +259,27 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
               { name: "Tổng n số hạng đầu CSC", latex: "S_n = \\frac{n(u_1 + u_n)}{2} = \\frac{n[2u_1 + (n - 1)d]}{2}" },
             ],
             commonMistakes: [
-              { mistake: "Viết nhầm u_n = u_1 + nd thay vì u_1 + (n - 1)d.", correction: "Kiểm tra nhanh với n = 1: u_1 + (1-1)d = u_1." },
+              { mistake: "Viết nhầm $u_n = u_1 + nd$ thay vì $u_1$ + (n - 1)d.", correction: "Kiểm tra nhanh với n = 1: $u_1$ + (1-1)d = $u_1$." },
             ],
             prerequisites: ["T11-HK1-C2-B05"],
             relatedLessons: ["T11-HK1-C2-B07"],
-            tutorNotes: "Dạng lập hệ phương trình tìm u_1 và d cực kỳ phổ biến trong đề kiểm tra.",
+            tutorNotes: "Dạng lập hệ phương trình tìm $u_1$ và d cực kỳ phổ biến trong đề kiểm tra.",
           },
           {
             code: "T11-HK1-C2-B07",
             lessonNumber: "Bài 7",
             title: "Cấp số nhân",
-            summary: "Định nghĩa cấp số nhân, công bội q, số hạng tổng quát u_n, tính chất u_k² = u_{k-1}·u_{k+1} và tổng n số hạng đầu S_n.",
+            summary: "Định nghĩa cấp số nhân, công bội q, số hạng tổng quát $u_n$, tính chất $u_k^2 = u_{k-1} \\cdot u_{k+1}$ và tổng n số hạng đầu $S_n$.",
             isOfficial: true,
             lessonKind: "OFFICIAL",
             status: "READY",
             estimatedPeriods: 3,
             objectives: [
-              "Nhận biết cấp số nhân, tính u_n và tổng S_n (khi q ≠ 1 và khi q = 1).",
+              "Nhận biết cấp số nhân, tính $u_n$ và tổng $S_n$ (khi q ≠ 1 và khi q = 1).",
               "Giải các bài toán lãi kép, tăng trưởng dân số, phân bào ứng dụng cấp số nhân.",
             ],
             keyKnowledge: [
-              "u_{n+1} = u_n · q với q không đổi.",
+              "$u_{n+1} = u_n \\cdot q$ với q không đổi.",
               "Ba số a, b, c lập thành cấp số nhân ⇔ b² = ac.",
             ],
             importantFormulas: [
@@ -287,7 +287,7 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
               { name: "Tổng n số hạng đầu CSN", latex: "S_n = u_1 \\cdot \\frac{1 - q^n}{1 - q} \\quad (q \\ne 1)" },
             ],
             commonMistakes: [
-              { mistake: "Dùng công thức S_n = u_1(1 - q^n)/(1 - q) mà không xét trường hợp q = 1.", correction: "Khi q = 1 thì S_n = n·u_1." },
+              { mistake: "Dùng công thức $S_n$ = $u_1$(1 - $q^n$)/(1 - q) mà không xét trường hợp q = 1.", correction: "Khi q = 1 thì $S_n$ = n·$u_1$." },
             ],
             prerequisites: ["T11-HK1-C2-B06"],
             relatedLessons: ["T11-HK1-C5-B15"],
@@ -330,10 +330,10 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
             status: "READY",
             estimatedPeriods: 2,
             objectives: [
-              "Hiểu cấu trúc bảng tần số ghép nhóm [a_i; a_{i+1}) và tính giá trị đại diện c_i = (a_i + a_{i+1})/2.",
+              "Hiểu cấu trúc bảng tần số ghép nhóm $[a_i; a_{i+1})$ và tính giá trị đại diện $c_i = \\frac{a_i + a_{i+1}}{2}$.",
               "Tính tần số tích lũy và chuyển đổi mẫu số liệu không ghép nhóm sang ghép nhóm.",
             ],
-            keyKnowledge: ["Giá trị đại diện của nhóm [a_i; a_{i+1}) là trung bình cộng hai đầu mút."],
+            keyKnowledge: ["Giá trị đại diện của nhóm $[a_i; a_{i+1})$ là trung bình cộng hai đầu mút."],
             importantFormulas: [
               { name: "Giá trị đại diện nhóm", latex: "c_i = \\frac{a_i + a_{i+1}}{2}" },
             ],
@@ -346,13 +346,13 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
             code: "T11-HK1-C3-B09",
             lessonNumber: "Bài 9",
             title: "Các số đặc trưng đo xu thế trung tâm",
-            summary: "Công thức tính số trung bình, trung vị M_e, tứ phân vị Q_1, Q_2, Q_3 và mốt M_o của mẫu số liệu ghép nhóm.",
+            summary: "Công thức tính số trung bình, trung vị $M_e$, tứ phân vị $Q_1$, $Q_2$, $Q_3$ và mốt $M_o$ của mẫu số liệu ghép nhóm.",
             isOfficial: true,
             lessonKind: "OFFICIAL",
             status: "READY",
             estimatedPeriods: 3,
             objectives: [
-              "Tính chính xác số trung bình, trung vị, tứ phân vị Q_1, Q_3 và mốt của bảng số liệu ghép nhóm.",
+              "Tính chính xác số trung bình, trung vị, tứ phân vị $Q_1$, $Q_3$ và mốt của bảng số liệu ghép nhóm.",
               "Giải thích ý nghĩa thực tiễn của từng số đặc trưng.",
             ],
             keyKnowledge: [
@@ -379,7 +379,7 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
             lessonKind: "CHAPTER_REVIEW",
             status: "DRAFT",
             estimatedPeriods: 1,
-            objectives: ["Thành thạo bấm máy tính và áp dụng công thức nội suy tìm M_e, Q_1, Q_3, M_o."],
+            objectives: ["Thành thạo bấm máy tính và áp dụng công thức nội suy tìm $M_e$, $Q_1$, $Q_3$, $M_o$."],
             keyKnowledge: [],
             importantFormulas: [],
             commonMistakes: [],
@@ -416,7 +416,7 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
             ],
             importantFormulas: [],
             commonMistakes: [
-              { mistake: "Cho cắt nhau hai đường thẳng chéo nhau (không cùng thuộc một mặt phẳng).", correction: "Trước khi lấy giao điểm d_1 ∩ d_2, luôn kiểm tra xem chúng có nằm trong CÙNG MỘT MẶT PHẲNG hay không." },
+              { mistake: "Cho cắt nhau hai đường thẳng chéo nhau (không cùng thuộc một mặt phẳng).", correction: "Trước khi lấy giao điểm $d_1$ ∩ $d_2$, luôn kiểm tra xem chúng có nằm trong CÙNG MỘT MẶT PHẲNG hay không." },
             ],
             prerequisites: ["Hình học phẳng THCS"],
             relatedLessons: ["T11-HK1-C4-B11", "T11-HK1-C4-B12"],
@@ -547,12 +547,12 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
             status: "READY",
             estimatedPeriods: 3,
             objectives: [
-              "Tính giới hạn dãy số phân thức (chia cho lũy thừa bậc cao nhất của n), chứa căn và chứa lũy thừa a^n.",
-              "Tính tổng của cấp số nhân lùi vô hạn S = u_1 / (1 - q) với |q| < 1.",
+              "Tính giới hạn dãy số phân thức (chia cho lũy thừa bậc cao nhất của n), chứa căn và chứa lũy thừa $a^n$.",
+              "Tính tổng của cấp số nhân lùi vô hạn $S = \\frac{u_1}{1 - q}$ với |q| < 1.",
             ],
             keyKnowledge: [
-              "lim (1/n^k) = 0; lim q^n = 0 nếu |q| < 1.",
-              "Tổng cấp số nhân lùi vô hạn (|q| < 1): S = u_1 / (1 - q).",
+              "$\\lim \\frac{1}{n^k} = 0$; $\\lim q^n = 0$ nếu |q| < 1.",
+              "Tổng cấp số nhân lùi vô hạn (|q| < 1): $S = \\frac{u_1}{1 - q}$.",
             ],
             importantFormulas: [
               { name: "Tổng CSN lùi vô hạn", latex: "S = \\frac{u_1}{1 - q} \\quad (|q| < 1)" },
@@ -605,7 +605,7 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
               "Xét tính liên tục tại một điểm và tìm tham số m để hàm số cho bởi nhiều công thức liên tục tại x₀.",
               "Chứng minh phương trình f(x) = 0 có nghiệm trên (a; b) nhờ điều kiện f(a)·f(b) < 0.",
             ],
-            keyKnowledge: ["Hàm số f(x) liên tục tại x₀ ⇔ lim_{x→x₀} f(x) = f(x₀)."],
+            keyKnowledge: ["Hàm số f(x) liên tục tại x₀ ⇔ $\\lim_{x \\to x_0} f(x) = f(x_0)$."],
             importantFormulas: [
               { name: "Điều kiện liên tục tại x₀", latex: "\\lim_{x \\to x_0} f(x) = f(x_0)" },
             ],
@@ -709,13 +709,13 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
             ],
             keyKnowledge: [
               "Với số mũ không nguyên (hữu tỉ, vô tỉ), điều kiện bắt buộc của cơ số là a > 0.",
-              "Chuyển căn bậc n sang lũy thừa: ⁿ√(a^m) = a^(m/n) với a > 0.",
+              "Chuyển căn bậc n sang lũy thừa: $\\sqrt[n]{a^m} = a^{m/n}$ với a > 0.",
             ],
             importantFormulas: [
               { name: "Quy tắc lũy thừa", latex: "a^\\alpha \\cdot a^\\beta = a^{\\alpha+\\beta},\\quad (a^\\alpha)^\\beta = a^{\\alpha\\beta},\\quad \\sqrt[n]{a^m} = a^{\\frac{m}{n}}" },
             ],
             commonMistakes: [
-              { mistake: "Viết (-2)^(1/2) hoặc quên điều kiện cơ số a > 0 khi số mũ không nguyên.", correction: "Số mũ nguyên âm cần a ≠ 0; số mũ không nguyên bắt buộc a > 0." },
+              { mistake: "Viết $(-2)^{1/2}$ hoặc quên điều kiện cơ số a > 0 khi số mũ không nguyên.", correction: "Số mũ nguyên âm cần a ≠ 0; số mũ không nguyên bắt buộc a > 0." },
             ],
             prerequisites: ["Lũy thừa số mũ tự nhiên THCS"],
             relatedLessons: ["T11-HK2-C6-B19"],
@@ -725,7 +725,7 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
             code: "T11-HK2-C6-B19",
             lessonNumber: "Bài 19",
             title: "Lôgarit",
-            summary: "Định nghĩa log_a b, tính chất lôgarit của tích/thương/lũy thừa, công thức đổi cơ số, lôgarit thập phân (log) và lôgarit tự nhiên (ln).",
+            summary: "Định nghĩa $\\log_a$ b, tính chất lôgarit của tích/thương/lũy thừa, công thức đổi cơ số, lôgarit thập phân (log) và lôgarit tự nhiên (ln).",
             isOfficial: true,
             lessonKind: "OFFICIAL",
             status: "READY",
@@ -735,15 +735,15 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
               "Vận dụng công thức đổi cơ số và liên hệ với số e, độ pH, cường độ âm thanh (dB).",
             ],
             keyKnowledge: [
-              "Điều kiện tồn tại log_a b: 0 < a ≠ 1 và b > 0.",
-              "Đổi cơ số: log_a b = log_c b / log_c a; log_a b · log_b c = log_a c.",
+              "Điều kiện tồn tại $\\log_a$ b: 0 < a ≠ 1 và b > 0.",
+              "Đổi cơ số: $\\log_a$ b = $\\log_c$ b / $\\log_c$ a; $\\log_a$ b · $\\log_b$ c = $\\log_a$ c.",
             ],
             importantFormulas: [
               { name: "Quy tắc lôgarit", latex: "\\log_a(xy) = \\log_a x + \\log_a y,\\qquad \\log_a\\frac{x}{y} = \\log_a x - \\log_a y" },
               { name: "Đưa số mũ ra ngoài & Đổi cơ số", latex: "\\log_{a^\\alpha} b^\\beta = \\frac{\\beta}{\\alpha}\\log_a b,\\qquad \\log_a b = \\frac{\\log_c b}{\\log_c a}" },
             ],
             commonMistakes: [
-              { mistake: "Nhầm log_a(x + y) = log_a x + log_a y.", correction: "Tổng hai lôgarit là lôgarit của TÍCH, không phải tổng." },
+              { mistake: "Nhầm $\\log_a$(x + y) = $\\log_a$ x + $\\log_a$ y.", correction: "Tổng hai lôgarit là lôgarit của TÍCH, không phải tổng." },
             ],
             prerequisites: ["T11-HK2-C6-B18"],
             relatedLessons: ["T11-HK2-C6-B20", "T11-HK2-C6-B21"],
@@ -753,7 +753,7 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
             code: "T11-HK2-C6-B20",
             lessonNumber: "Bài 20",
             title: "Hàm số mũ và hàm số lôgarit",
-            summary: "Tập xác định, sự biến thiên và đồ thị của hàm số y = a^x và y = log_a x (trường hợp a > 1 và 0 < a < 1).",
+            summary: "Tập xác định, sự biến thiên và đồ thị của hàm số $y = a^x$ và $y = \\log_a x$ (trường hợp a > 1 và 0 < a < 1).",
             isOfficial: true,
             lessonKind: "OFFICIAL",
             status: "READY",
@@ -763,8 +763,8 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
               "So sánh các cơ số a, b, c trực tiếp từ đồ thị.",
             ],
             keyKnowledge: [
-              "a > 1: cả y = a^x và y = log_a x đều ĐỒNG BIẾN; 0 < a < 1: cả hai đều NGHỊCH BIẾN.",
-              "Đồ thị y = a^x luôn đi qua (0; 1); đồ thị y = log_a x luôn đi qua (1; 0).",
+              "a > 1: cả $y = a^x$ và $y = \\log_a x$ đều ĐỒNG BIẾN; 0 < a < 1: cả hai đều NGHỊCH BIẾN.",
+              "Đồ thị $y = a^x$ luôn đi qua (0; 1); đồ thị $y = \\log_a x$ luôn đi qua (1; 0).",
             ],
             importantFormulas: [],
             commonMistakes: [],
@@ -786,13 +786,13 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
               "Luôn kiểm tra cơ số (a > 1 giữ chiều, 0 < a < 1 đảo chiều) và điều kiện xác định của lôgarit.",
             ],
             keyKnowledge: [
-              "Khi giải bất phương trình a^{f(x)} > a^{g(x)} hoặc log_a f(x) > log_a g(x): giữ chiều nếu a > 1, ĐẢO CHIỀU nếu 0 < a < 1.",
+              "Khi giải bất phương trình $a^{f(x)} > a^{g(x)}$ hoặc $\\log_a f(x) > \\log_a g(x)$: giữ chiều nếu a > 1, ĐẢO CHIỀU nếu 0 < a < 1.",
             ],
             importantFormulas: [
               { name: "Bất phương trình mũ & lôgarit", latex: "0 < a < 1:\\; a^{f(x)} > a^{g(x)} \\iff f(x) < g(x);\\quad \\log_a f(x) > b \\iff 0 < f(x) < a^b" },
             ],
             commonMistakes: [
-              { mistake: "Quên đổi chiều bất phương trình khi cơ số 0 < a < 1 (như 1/2, 0.5) hoặc quên điều kiện f(x) > 0 trong log_a f(x).", correction: "Ghi ngay bước 1: Điều kiện biểu thức trong log > 0; Bước 2: Xem cơ số lớn hơn 1 hay nhỏ hơn 1." },
+              { mistake: "Quên đổi chiều bất phương trình khi cơ số 0 < a < 1 (như 1/2, 0.5) hoặc quên điều kiện f(x) > 0 trong $\\log_a$ f(x).", correction: "Ghi ngay bước 1: Điều kiện biểu thức trong log > 0; Bước 2: Xem cơ số lớn hơn 1 hay nhỏ hơn 1." },
             ],
             prerequisites: ["T11-HK2-C6-B20"],
             relatedLessons: [],
@@ -1120,7 +1120,7 @@ export const TOAN_11_KNTT_CURRICULUM: SemesterSeed[] = [
             keyKnowledge: [
               "(u·v)' = u'v + uv'; (u/v)' = (u'v - uv')/v².",
               "Đạo hàm hàm hợp: (f(u))' = f'(u) · u'.",
-              "(e^x)' = e^x; (a^x)' = a^x ln a; (ln x)' = 1/x; (log_a x)' = 1/(x ln a).",
+              "$(e^x)' = e^x$; $(a^x)' = a^x \\ln a$; (ln x)' = 1/x; ($\\log_a$ x)' = 1/(x ln a).",
             ],
             importantFormulas: [
               { name: "Đạo hàm tích & thương", latex: "(uv)' = u'v + uv',\\qquad \\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}" },

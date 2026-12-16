@@ -46,6 +46,78 @@ export const EXPORT_TEMPLATE_THEMES: Record<
   },
 };
 
+const SUBSCRIPT_MAP: Record<string, string> = {
+  "0": "₀",
+  "1": "₁",
+  "2": "₂",
+  "3": "₃",
+  "4": "₄",
+  "5": "₅",
+  "6": "₆",
+  "7": "₇",
+  "8": "₈",
+  "9": "₉",
+  "+": "₊",
+  "-": "₋",
+  "=": "₌",
+  "(": "₍",
+  ")": "₎",
+  a: "ₐ",
+  e: "ₑ",
+  h: "ₕ",
+  i: "ᵢ",
+  j: "ⱼ",
+  k: "ₖ",
+  l: "ₗ",
+  m: "ₘ",
+  n: "ₙ",
+  o: "ₒ",
+  p: "ₚ",
+  r: "ᵣ",
+  s: "ₛ",
+  t: "ₜ",
+  u: "ᵤ",
+  v: "ᵥ",
+  x: "ₓ",
+};
+
+const SUPERSCRIPT_MAP: Record<string, string> = {
+  "0": "⁰",
+  "1": "¹",
+  "2": "²",
+  "3": "³",
+  "4": "⁴",
+  "5": "⁵",
+  "6": "⁶",
+  "7": "⁷",
+  "8": "⁸",
+  "9": "⁹",
+  "+": "⁺",
+  "-": "⁻",
+  "=": "⁼",
+  "(": "⁽",
+  ")": "⁾",
+  n: "ⁿ",
+  i: "ⁱ",
+  x: "ˣ",
+};
+
+function toUnicodeSubscript(expr: string): string {
+  const chars = [...expr.replace(/\s+/g, "")];
+  if (chars.length > 0 && chars.every((c) => SUBSCRIPT_MAP[c])) {
+    return chars.map((c) => SUBSCRIPT_MAP[c]).join("");
+  }
+  return `_${expr}`;
+}
+
+function toUnicodeSuperscript(expr: string): string {
+  const chars = [...expr.replace(/\s+/g, "")];
+  if (chars.length > 0 && chars.every((c) => SUPERSCRIPT_MAP[c])) {
+    return chars.map((c) => SUPERSCRIPT_MAP[c]).join("");
+  }
+  return `^(${expr})`;
+}
+
 /**
  * Chuyển đổi công thức LaTeX sang ký hiệu toán học Unicode gọn đẹp khi xuất Word/PowerPoint.
  */
@@ -63,7 +135,7 @@ export function cleanMathForOffice(raw: string): string {
     .replace(/\\vec\{([^}]*)\}/g, "vt($1)")
     .replace(/\\widehat\{([^}]*)\}/g, "góc $1")
     .replace(/\\overline\{([^}]*)\}/g, "¬($1)")
-    .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, "($1)/($2)")
+    .replace(/\\d?frac\{([^}]*)\}\{([^}]*)\}/g, "($1)/($2)")
     .replace(/\\sqrt\{([^}]*)\}/g, "√($1)")
     .replace(/\\left/g, "")
     .replace(/\\right/g, "")
@@ -72,6 +144,8 @@ export function cleanMathForOffice(raw: string): string {
     .replace(/\\\\/g, "; ")
     .replace(/\\Leftrightarrow|\\iff/g, "⇔")
     .replace(/\\Rightarrow/g, "⇒")
+    .replace(/\\to\b/g, "→")
+    .replace(/\\infty/g, "∞")
     .replace(/\\forall/g, "∀")
     .replace(/\\exists/g, "∃")
     .replace(/\\cap/g, "∩")
@@ -88,10 +162,14 @@ export function cleanMathForOffice(raw: string): string {
     .replace(/\\times/g, "×")
     .replace(/\\dots/g, "...")
     .replace(/\\sum/g, "Σ")
+    .replace(/\\lim/g, "lim")
+    .replace(/\\log/g, "log")
+    .replace(/\\ln/g, "ln")
     .replace(/\\Delta/g, "Δ")
     .replace(/\\Omega/g, "Ω")
     .replace(/\\alpha/g, "α")
     .replace(/\\beta/g, "β")
+    .replace(/\\pi/g, "π")
     .replace(/\\triangle/g, "Δ")
     .replace(/\^\\circ/g, "°")
     .replace(/\\sin/g, "sin")
@@ -103,6 +181,12 @@ export function cleanMathForOffice(raw: string): string {
     .replace(/\\\{/g, "{")
     .replace(/\\\}/g, "}")
     .replace(/\*\*/g, "")
+    // Chuyển chỉ số dưới: a_{i+1}, a_i, u_n, Q_1 -> aᵢ₊₁, aᵢ, uₙ, Q₁
+    .replace(/_\{([^{}]+)\}/g, (_, sub) => toUnicodeSubscript(sub))
+    .replace(/(?<=[A-Za-z0-9)\]])_([A-Za-z0-9])(?![A-Za-z0-9_])/g, (_, sub) => toUnicodeSubscript(sub))
+    // Chuyển số mũ: x^{2}, a^n -> x², aⁿ
+    .replace(/\^\{([^{}]+)\}/g, (_, sup) => toUnicodeSuperscript(sup))
+    .replace(/(?<=[A-Za-z0-9)\]])\^([A-Za-z0-9+-])(?![A-Za-z0-9_])/g, (_, sup) => toUnicodeSuperscript(sup))
     .replace(/\s{2,}/g, " ")
     .trim();
 
