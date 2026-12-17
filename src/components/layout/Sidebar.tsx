@@ -17,6 +17,7 @@ import {
   Archive,
   Settings,
   GraduationCap,
+  NotebookPen,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -37,6 +38,7 @@ export const SIDEBAR_ITEMS: NavItem[] = [
   { label: "Ôn tập theo Học kỳ", href: "/on-tap-hoc-ky", icon: GraduationCap, group: "main" },
   { label: "Ôn tập & tạo đề thi", href: "/de-thi", icon: FileSpreadsheet, group: "main" },
   { label: "Quản lý học sinh", href: "/hoc-sinh", icon: Users, group: "manage" },
+  { label: "Note & Phiếu ghi nhớ", href: "/ghi-chu-buoi-hoc", icon: NotebookPen, group: "manage" },
   { label: "Lịch dạy & kế hoạch", href: "/lich-day", icon: CalendarDays, group: "manage" },
   { label: "Công cụ giảng dạy", href: "/cong-cu", icon: Compass, group: "tools" },
   { label: "AI Assistant", href: "/ai-assistant", icon: Sparkles, group: "tools" },

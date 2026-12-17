@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Plus,
   Search,
@@ -15,6 +16,8 @@ import {
   ClipboardList,
   X,
   CheckCircle2,
+  Sparkles,
+  NotebookPen,
 } from "lucide-react";
 import {
   ResponsiveContainer,
@@ -51,6 +54,7 @@ export interface StudentDetailItem {
     homeworkToDo: string;
     nextSessionPlan: string;
     lesson: { id: string; lessonNumber: string; title: string } | null;
+    sessionNote?: { id: string; title: string } | null;
   }>;
   assessments: Array<{
     id: string;
@@ -86,6 +90,7 @@ const LEVEL_BADGE: Record<string, string> = {
 };
 
 export function StudentWorkspace({ initialStudents, lessons }: StudentWorkspaceProps) {
+  const router = useRouter();
   const [students, setStudents] = useState<StudentDetailItem[]>(initialStudents);
   const [search, setSearch] = useState("");
   const [selectedId, setSelectedId] = useState<string>(initialStudents[0]?.id ?? "");
@@ -258,8 +263,7 @@ export function StudentWorkspace({ initialStudents, lessons }: StudentWorkspaceP
     }
   };
 
-  const handleSaveRecord = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const saveRecordAndOptionallyCreatePack = async (redirectToPack: boolean) => {
     if (!selected || !recTaught.trim()) return;
     setSavingRec(true);
     try {
@@ -288,6 +292,18 @@ export function StudentWorkspace({ initialStudents, lessons }: StudentWorkspaceP
               : s
           )
         );
+        const params = new URLSearchParams({
+          mode: "new",
+          studentId: selected.id,
+          studyRecordId: created.id,
+          date: recDate,
+          title: recTaught.trim().slice(0, 80),
+          rawNotes: recTaught.trim(),
+          weakPoints: recWeak.trim(),
+          homework: recHomework.trim(),
+        });
+        if (recLessonId) params.set("lessonId", recLessonId);
+
         setRecordModalOpen(false);
         setRecTaught("");
         setRecCompleted("");
@@ -295,11 +311,20 @@ export function StudentWorkspace({ initialStudents, lessons }: StudentWorkspaceP
         setRecFeedback("");
         setRecHomework("");
         setRecNext("");
-        notify("Đã ghi nhận nhật ký buổi học mới.");
+        if (redirectToPack) {
+          router.push(`/ghi-chu-buoi-hoc?${params.toString()}`);
+        } else {
+          notify("Đã ghi nhận nhật ký buổi học mới.");
+        }
       }
     } finally {
       setSavingRec(false);
     }
+  };
+
+  const handleSaveRecord = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await saveRecordAndOptionallyCreatePack(false);
   };
 
   return (
@@ -657,6 +682,35 @@ export function StudentWorkspace({ initialStudents, lessons }: StudentWorkspaceP
                             <strong>Dự kiến buổi tiếp theo:</strong> {rec.nextSessionPlan}
                           </p>
                         )}
+                        <div className="pt-2">
+                          {rec.sessionNote ? (
+                            <Link
+                              href={`/ghi-chu-buoi-hoc?id=${rec.sessionNote.id}`}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[12px] font-semibold text-emerald-700 hover:bg-emerald-100"
+                            >
+                              <NotebookPen className="h-3.5 w-3.5" />
+                              Mở Phiếu Ghi Nhớ đã tạo
+                            </Link>
+                          ) : (
+                            <Link
+                              href={`/ghi-chu-buoi-hoc?${new URLSearchParams({
+                                mode: "new",
+                                studentId: selected.id,
+                                studyRecordId: rec.id,
+                                date: new Date(rec.studyDate).toISOString().slice(0, 10),
+                                title: rec.taughtContent.slice(0, 80),
+                                rawNotes: rec.taughtContent,
+                                weakPoints: rec.weakPoints || "",
+                                homework: rec.homeworkToDo || "",
+                                ...(rec.lesson ? { lessonId: rec.lesson.id } : {}),
+                              }).toString()}`}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-sky-200 bg-sky-50 px-3 py-1.5 text-[12px] font-semibold text-sky-700 hover:bg-sky-100"
+                            >
+                              <Sparkles className="h-3.5 w-3.5" />
+                              Tạo Phiếu Ghi Nhớ gửi HS
+                            </Link>
+                          )}
+                        </div>
                       </article>
                     ))
                   )}
@@ -967,13 +1021,22 @@ export function StudentWorkspace({ initialStudents, lessons }: StudentWorkspaceP
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setRecordModalOpen(false)}
                   className="rounded-xl border border-slate-200 px-4 py-2 text-[13px] font-semibold text-slate-600"
                 >
                   Hủy
+                </button>
+                <button
+                  type="button"
+                  disabled={savingRec || !recTaught.trim()}
+                  onClick={() => saveRecordAndOptionallyCreatePack(true)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-4 py-2 text-[13px] font-semibold text-sky-800 hover:bg-sky-100 disabled:opacity-60"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Lưu & Tạo Phiếu Ghi Nhớ
                 </button>
                 <button
                   type="submit"

@@ -284,6 +284,7 @@ model Student {
   assessments   StudentAssessment[]
   schedules     StudySchedule[]
   exerciseSets  ExerciseSet[]
+  sessionNotes  SessionNote[]
   createdAt     DateTime            @default(now())
   updatedAt     DateTime            @updatedAt
 }
@@ -301,9 +302,10 @@ model StudyRecord {
   completedWork   String   @default("")
   weakPoints      String   @default("")
   tutorFeedback   String   @default("")
-  homeworkToDo    String   @default("")
-  nextSessionPlan String   @default("")
-  createdAt       DateTime @default(now())
+  homeworkToDo    String       @default("")
+  nextSessionPlan String       @default("")
+  sessionNote     SessionNote?
+  createdAt       DateTime     @default(now())
   updatedAt       DateTime @updatedAt
 }
 
@@ -407,4 +409,26 @@ model ReferenceMaterial {
   materialType String  @default("THEORY") // THEORY | WORKSHEET | EXAM | SPECIAL_TOPIC
   description String   @default("")
   createdAt   DateTime @default(now())
+}
+
+
+// 24. SessionNotes — Ghi chú sau buổi học & Phiếu Ghi Nhớ (Study Memory Pack) gửi học sinh
+model SessionNote {
+  id                String       @id @default(cuid())
+  studentId         String?
+  student           Student?     @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  studyRecordId     String?      @unique
+  studyRecord       StudyRecord? @relation(fields: [studyRecordId], references: [id], onDelete: SetNull)
+  title             String
+  sessionDate       DateTime     @default(now())
+  selectedLessonIds String       @default("[]") // JSON string[] — hỗ trợ chọn nhiều bài/chương
+  customTopics      String       @default("[]") // JSON string[] — chủ đề ghi thêm ngoài SGK
+  rawNotes          String       @default("")   // Note nhanh của gia sư sau buổi học
+  weakPoints        String       @default("")   // Điểm học sinh còn yếu/hay sai
+  homeworkNotes     String       @default("")   // Bài tập & dặn dò về nhà
+  memoryPackJson    String       @default("{}") // JSON cấu trúc Phiếu Ghi Nhớ 5 khối
+  templateStyle     String       @default("VISUAL_CARD") // VISUAL_CARD | COMPACT_A4
+  status            String       @default("DRAFT")       // DRAFT | READY | SENT
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
 }

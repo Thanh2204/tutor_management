@@ -15,6 +15,7 @@ export default async function HocSinhPage() {
           orderBy: { studyDate: "desc" },
           include: {
             lesson: { select: { id: true, lessonNumber: true, title: true } },
+            sessionNote: { select: { id: true, title: true } },
           },
         },
         assessments: {
