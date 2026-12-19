@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 260" width="280" height="260" fill="none">
+  <rect width="280" height="260" rx="12" fill="#ffffff" />
+  <style>
+    .sq1 { stroke: #1e293b; stroke-width: 2; fill: #f8fafc; }
+    .sq2 { stroke: #0284c7; stroke-width: 1.8; fill: #e0f2fe; fill-opacity: 0.45; }
+    .sq3 { stroke: #059669; stroke-width: 1.8; fill: #d1fae5; fill-opacity: 0.55; }
+    .lbl { font-family: "Times New Roman", Georgia, serif; font-size: 14.5px; font-style: italic; font-weight: 600; fill: #0f172a; }
+    .lbl2 { font-family: "Times New Roman", Georgia, serif; font-size: 13.5px; font-style: italic; font-weight: 700; fill: #0369a1; }
+    .lbl3 { font-family: "Times New Roman", Georgia, serif; font-size: 13px; font-style: italic; font-weight: 700; fill: #047857; }
+  </style>
+
+  <!-- Outer square ABCD: (45,35) to (235,225), side = 190 -->
+  <polygon points="45,35 45,225 235,225 235,35" class="sq1" />
+
+  <!-- Second square A1B1C1D1: midpoints of AB, BC, CD, DA -->
+  <polygon points="45,130 140,225 235,130 140,35" class="sq2" />
+
+  <!-- Third square A2B2C2D2: midpoints of A1B1, B1C1, C1D1, D1A1 -->
+  <polygon points="92.5,177.5 187.5,177.5 187.5,82.5 92.5,82.5" class="sq3" />
+
+  <!-- Dots -->
+  <circle cx="45" cy="35" r="2.6" fill="#0f172a" />
+  <circle cx="45" cy="225" r="2.6" fill="#0f172a" />
+  <circle cx="235" cy="225" r="2.6" fill="#0f172a" />
+  <circle cx="235" cy="35" r="2.6" fill="#0f172a" />
+
+  <circle cx="45" cy="130" r="3" fill="#0284c7" />
+  <circle cx="140" cy="225" r="3" fill="#0284c7" />
+  <circle cx="235" cy="130" r="3" fill="#0284c7" />
+  <circle cx="140" cy="35" r="3" fill="#0284c7" />
+
+  <circle cx="92.5" cy="177.5" r="3" fill="#059669" />
+  <circle cx="187.5" cy="177.5" r="3" fill="#059669" />
+  <circle cx="187.5" cy="82.5" r="3" fill="#059669" />
+  <circle cx="92.5" cy="82.5" r="3" fill="#059669" />
+
+  <!-- Labels -->
+  <text x="27" y="38" class="lbl">A</text>
+  <text x="27" y="232" class="lbl">B</text>
+  <text x="242" y="232" class="lbl">C</text>
+  <text x="242" y="38" class="lbl">D</text>
+
+  <text x="21" y="135" class="lbl2">A₁</text>
+  <text x="134" y="244" class="lbl2">B₁</text>
+  <text x="242" y="135" class="lbl2">C₁</text>
+  <text x="134" y="25" class="lbl2">D₁</text>
+
+  <text x="72" y="187" class="lbl3">A₂</text>
+  <text x="192" y="187" class="lbl3">B₂</text>
+  <text x="192" y="81" class="lbl3">C₂</text>
+  <text x="71" y="81" class="lbl3">D₂</text>
+</svg>

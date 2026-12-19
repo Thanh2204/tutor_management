@@ -1,5 +1,6 @@
 import React from "react";
 import { prisma } from "@/lib/prisma";
+import { getEnrichedExams } from "@/lib/exam-queries";
 import {
   ExamWorkspace,
   type ExamItem,
@@ -10,29 +11,7 @@ export const dynamic = "force-dynamic";
 
 export default async function DeThiPage() {
   const [exams, templates, semesters, chapters] = await Promise.all([
-    prisma.exam.findMany({
-      include: {
-        semester: { select: { id: true, name: true } },
-        questions: {
-          orderBy: { orderIndex: "asc" },
-          include: {
-            question: {
-              include: {
-                answers: { orderBy: { orderIndex: "asc" } },
-                lesson: {
-                  select: {
-                    lessonNumber: true,
-                    title: true,
-                    chapter: { select: { romanNumber: true, title: true } },
-                  },
-                },
-              },
-            },
-          },
-        },
-      },
-      orderBy: { createdAt: "desc" },
-    }),
+    getEnrichedExams(),
     prisma.examTemplate.findMany({ orderBy: { createdAt: "desc" } }),
     prisma.semester.findMany({
       orderBy: { orderIndex: "asc" },

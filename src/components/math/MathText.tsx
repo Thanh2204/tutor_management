@@ -2,6 +2,7 @@
 
 import React, { useMemo } from "react";
 import katex from "katex";
+import { ZoomableImage } from "@/components/shared/ZoomableImage";
 
 interface MathFormulaProps {
   latex: string;
@@ -389,15 +390,13 @@ export function MathText({ text, className = "" }: MathTextProps) {
         }
         if (chunk.type === "image") {
           return (
-            <span key={idx} className="my-3 flex flex-col items-center">
-              <img
+            <span key={idx} className="my-3 flex justify-center">
+              <ZoomableImage
                 src={chunk.src}
                 alt={chunk.alt || "Hình minh họa lời giải"}
+                caption={chunk.alt || undefined}
                 className="max-h-72 max-w-full rounded-xl border border-slate-200 bg-white p-2 shadow-2xs"
               />
-              {chunk.alt && (
-                <span className="mt-1 text-[11.5px] italic text-slate-500">{chunk.alt}</span>
-              )}
             </span>
           );
         }

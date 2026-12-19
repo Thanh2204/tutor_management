@@ -8,7 +8,12 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export default async function KhoKienThucPage() {
+export default async function KhoKienThucPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ lessonId?: string }>;
+}) {
+  const sp = await searchParams;
   const lessons = await prisma.lesson.findMany({
     include: {
       chapter: { include: { semester: true } },
@@ -40,9 +45,13 @@ export default async function KhoKienThucPage() {
     questionCount: l._count.questions,
   }));
 
-  // Ưu tiên chọn bài có sẵn nội dung lý thuyết (Bài 2) để gia sư thấy ngay sự phong phú
+  // Ưu tiên lessonId từ URL (?lessonId=...), nếu không có thì mở bài mặc định
+  const requestedLessonId =
+    sp?.lessonId && lessons.some((l) => l.id === sp.lessonId) ? sp.lessonId : null;
   const defaultLessonId =
-    lessons.find((l) => l.code === "T11-HK1-C1-B04")?.id ?? lessons[0]?.id;
+    requestedLessonId ??
+    lessons.find((l) => l.code === "T11-HK1-C1-B04")?.id ??
+    lessons[0]?.id;
 
   let initialLesson: FullLessonWorkspace | null = null;
   if (defaultLessonId) {

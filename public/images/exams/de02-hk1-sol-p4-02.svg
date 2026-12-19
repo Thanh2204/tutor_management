@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" fill="none">
+  <rect width="420" height="260" rx="12" fill="#ffffff" />
+  <style>
+    .solid { stroke: #1e293b; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+    .dashed { stroke: #64748b; stroke-width: 1.4; stroke-dasharray: 6 5; stroke-linecap: round; }
+    .hi { stroke: #059669; stroke-width: 2.2; stroke-linecap: round; }
+    .hi-dash { stroke: #059669; stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; }
+    .red { stroke: #dc2626; stroke-width: 2; stroke-linecap: round; }
+    .lbl { font-family: "Times New Roman", Georgia, serif; font-size: 15.5px; font-style: italic; font-weight: 600; fill: #0f172a; }
+    .lbl-hi { font-family: "Times New Roman", Georgia, serif; font-size: 14.5px; font-style: italic; font-weight: 700; fill: #047857; }
+    .note { font-family: system-ui, -apple-system, sans-serif; font-size: 10.8px; font-weight: 600; }
+  </style>
+
+  <!--
+    Pyramid S.ABCD, trapezoid base AB // CD, AB > CD:
+    A = (60, 212), B = (330, 212) [front long base AB = 270]
+    D = (125, 152), C = (275, 152) [back short base CD = 150]
+    S = (165, 32)
+    M on SA: SM/SA = 1/3 -> M = S + 1/3*(A - S) = (130, 92)
+    N on SB: SN/SB = 1/3 -> N = S + 1/3*(B - S) = (220, 92) [MN // AB // CD]
+    P on AD: AP = 2PD -> P = A + 2/3*(D - A) = (103.3, 172)
+    Check MP // SD: M - P = (26.7, -80), S - D = (40, -120) -> ratio 2/3! Exact!
+  -->
+
+  <!-- Shaded plane (MNP) -->
+  <polygon points="130,92 220,92 103.3,172" fill="#d1fae5" fill-opacity="0.65" />
+
+  <!-- Intersection line Sx // AB // CD -->
+  <line x1="55" y1="32" x2="310" y2="32" class="red" />
+
+  <!-- Hidden edges of S.ABCD -->
+  <line x1="165" y1="32"  x2="125" y2="152" class="dashed" /> <!-- SD -->
+  <line x1="165" y1="32"  x2="275" y2="152" class="dashed" /> <!-- SC -->
+  <line x1="125" y1="152" x2="275" y2="152" class="dashed" /> <!-- DC -->
+
+  <!-- Auxiliary MD, NC for plane (MCD) -->
+  <line x1="130" y1="92" x2="125" y2="152" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4 3" /> <!-- MD -->
+  <line x1="220" y1="92" x2="275" y2="152" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4 3" /> <!-- NC -->
+
+  <!-- Visible edges of S.ABCD -->
+  <line x1="165" y1="32"  x2="60"  y2="212" class="solid" /> <!-- SA -->
+  <line x1="165" y1="32"  x2="330" y2="212" class="solid" /> <!-- SB -->
+  <line x1="60"  y1="212" x2="330" y2="212" class="solid" /> <!-- AB -->
+  <line x1="60"  y1="212" x2="125" y2="152" class="solid" /> <!-- AD -->
+  <line x1="275" y1="152" x2="330" y2="212" class="solid" /> <!-- CB -->
+
+  <!-- Plane (MNP) edges -->
+  <line x1="130" y1="92" x2="220"   y2="92"  class="hi" /> <!-- MN (visible on front face SAB) -->
+  <line x1="130" y1="92" x2="103.3" y2="172" class="hi" /> <!-- MP // SD (visible on SAD) -->
+  <line x1="220" y1="92" x2="103.3" y2="172" class="hi-dash" /> <!-- NP (inside) -->
+
+  <!-- Points -->
+  <circle cx="165"   cy="32"  r="2.6" fill="#dc2626" />
+  <circle cx="60"    cy="212" r="2.5" fill="#0f172a" />
+  <circle cx="330"   cy="212" r="2.5" fill="#0f172a" />
+  <circle cx="275"   cy="152" r="2.5" fill="#0f172a" />
+  <circle cx="125"   cy="152" r="2.5" fill="#0f172a" />
+  <circle cx="130"   cy="92"  r="3.4" fill="#059669" />
+  <circle cx="220"   cy="92"  r="3.4" fill="#059669" />
+  <circle cx="103.3" cy="172" r="3.4" fill="#059669" />
+
+  <!-- Labels -->
+  <text x="161" y="23"  class="lbl">S</text>
+  <text x="316" y="36"  class="lbl" fill="#dc2626">x</text>
+  <text x="43"  y="222" class="lbl">A</text>
+  <text x="336" y="222" class="lbl">B</text>
+  <text x="282" y="150" class="lbl">C</text>
+  <text x="129" y="148" class="lbl">D</text>
+
+  <text x="112" y="92"  class="lbl-hi">M</text>
+  <text x="227" y="92"  class="lbl-hi">N</text>
+  <text x="86"  y="174" class="lbl-hi">P</text>
+
+  <!-- Legend -->
+  <text x="16"  y="248" class="note" fill="#dc2626">a) Sx // AB // CD</text>
+  <text x="132" y="248" class="note" fill="#0369a1">b) MN // AB ⇒ MN // (ABCD)</text>
+  <text x="296" y="248" class="note" fill="#047857">c) (MNP) // (SCD)</text>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 245" width="500" height="245" fill="none">
+  <rect width="500" height="245" rx="12" fill="#ffffff" />
+  <style>
+    .solid { stroke: #1e293b; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; }
+    .dashed { stroke: #64748b; stroke-width: 1.35; stroke-dasharray: 5 4; stroke-linecap: round; }
+    .hi { stroke: #059669; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+    .hi-dash { stroke: #059669; stroke-width: 2; stroke-dasharray: 5 4; stroke-linecap: round; }
+    .lbl { font-family: "Times New Roman", Georgia, serif; font-size: 15px; font-style: italic; font-weight: 600; fill: #0f172a; }
+    .lbl-hi { font-family: "Times New Roman", Georgia, serif; font-size: 14.5px; font-style: italic; font-weight: 700; fill: #047857; }
+    .dim { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 600; fill: #334155; }
+    .title { font-family: system-ui, -apple-system, sans-serif; font-size: 11.5px; font-weight: 700; fill: #123b6d; }
+  </style>
+
+  <!-- LEFT: 3D Regular Square Pyramid S.ABCD with section MNQK -->
+  <text x="72" y="18" class="title">Thiết diện (α) // (SAD)</text>
+
+  <!-- Shaded section MNQK -->
+  <polygon points="182.5,115 137.5,205 192.5,150 210,87.5" fill="#d1fae5" fill-opacity="0.65" />
+
+  <!-- Hidden edges of pyramid -->
+  <line x1="145" y1="28"  x2="110" y2="150" class="dashed" /> <!-- SA -->
+  <line x1="110" y1="150" x2="55"  y2="205" class="dashed" /> <!-- AD -->
+  <line x1="110" y1="150" x2="275" y2="150" class="dashed" /> <!-- AB -->
+
+  <!-- Visible edges of pyramid -->
+  <line x1="145" y1="28"  x2="55"  y2="205" class="solid" /> <!-- SD -->
+  <line x1="145" y1="28"  x2="220" y2="205" class="solid" /> <!-- SC -->
+  <line x1="145" y1="28"  x2="275" y2="150" class="solid" /> <!-- SB -->
+  <line x1="55"  y1="205" x2="220" y2="205" class="solid" /> <!-- DC -->
+  <line x1="220" y1="205" x2="275" y2="150" class="solid" /> <!-- CB -->
+
+  <!-- Section MNQK edges -->
+  <line x1="182.5" y1="115"  x2="137.5" y2="205"  class="hi" /> <!-- MN (visible on SCD) -->
+  <line x1="182.5" y1="115"  x2="210"   y2="87.5" class="hi" /> <!-- MK (visible on SBC) -->
+  <line x1="137.5" y1="205"  x2="192.5" y2="150"  class="hi-dash" /> <!-- NQ (inside base) -->
+  <line x1="192.5" y1="150"  x2="210"   y2="87.5" class="hi-dash" /> <!-- QK (on back face SAB) -->
+
+  <!-- Vertices -->
+  <circle cx="145"   cy="28"    r="2.4" fill="#0f172a" />
+  <circle cx="110"   cy="150"   r="2.4" fill="#0f172a" />
+  <circle cx="55"    cy="205"   r="2.4" fill="#0f172a" />
+  <circle cx="220"   cy="205"   r="2.4" fill="#0f172a" />
+  <circle cx="275"   cy="150"   r="2.4" fill="#0f172a" />
+  <circle cx="182.5" cy="115"   r="3.2" fill="#059669" />
+  <circle cx="137.5" cy="205"   r="3.2" fill="#059669" />
+  <circle cx="192.5" cy="150"   r="3.2" fill="#059669" />
+  <circle cx="210"   cy="87.5"  r="3.2" fill="#059669" />
+
+  <text x="148" y="26"  class="lbl">S</text>
+  <text x="95"  y="148" class="lbl">A</text>
+  <text x="39"  y="214" class="lbl">D</text>
+  <text x="224" y="218" class="lbl">C</text>
+  <text x="281" y="153" class="lbl">B</text>
+  <text x="167" y="114" class="lbl-hi">M</text>
+  <text x="131" y="222" class="lbl-hi">N</text>
+  <text x="197" y="164" class="lbl-hi">Q</text>
+  <text x="217" y="86"  class="lbl-hi">K</text>
+
+  <!-- Divider -->
+  <line x1="305" y1="20" x2="305" y2="230" stroke="#e2e8f0" stroke-width="1.2" />
+
+  <!-- RIGHT: 2D Isosceles Trapezoid MNQK -->
+  <text x="338" y="18" class="title">Hình thang cân MNQK</text>
+
+  <polygon points="365,80 435,80 470,190 330,190" fill="#d1fae5" fill-opacity="0.55" stroke="#059669" stroke-width="2.2" />
+
+  <!-- Altitude MH -->
+  <line x1="365" y1="80" x2="365" y2="190" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3" />
+  <polyline points="365,180 375,180 375,190" stroke="#dc2626" stroke-width="1.2" fill="none" />
+
+  <circle cx="365" cy="80"  r="3" fill="#059669" />
+  <circle cx="435" cy="80"  r="3" fill="#059669" />
+  <circle cx="470" cy="190" r="3" fill="#059669" />
+  <circle cx="330" cy="190" r="3" fill="#059669" />
+  <circle cx="365" cy="190" r="2.6" fill="#dc2626" />
+
+  <text x="353" y="73"  class="lbl-hi">M</text>
+  <text x="437" y="73"  class="lbl-hi">K</text>
+  <text x="474" y="198" class="lbl-hi">Q</text>
+  <text x="315" y="198" class="lbl-hi">N</text>
+  <text x="361" y="206" class="lbl" fill="#dc2626">H</text>
+
+  <!-- Dimensions -->
+  <text x="383" y="72"  class="dim">15 cm</text>
+  <text x="388" y="210" class="dim">NQ = 30 cm</text>
+  <text x="312" y="138" class="dim">20</text>
+  <text x="460" y="138" class="dim">20</text>
+  <text x="371" y="140" class="dim" fill="#dc2626">h</text>
+  <text x="337" y="226" class="dim" fill="#dc2626">NH = 7,5 cm ⇒ h ≈ 18,54 cm</text>
+</svg>

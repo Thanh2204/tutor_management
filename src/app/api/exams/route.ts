@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { getEnrichedExams } from "@/lib/exam-queries";
 
 const createExamSchema = z.object({
   title: z.string().min(2).max(200),
@@ -47,29 +48,7 @@ function shuffle<T>(arr: T[]): T[] {
 
 export async function GET() {
   const [exams, templates] = await Promise.all([
-    prisma.exam.findMany({
-      include: {
-        semester: { select: { id: true, name: true } },
-        questions: {
-          orderBy: { orderIndex: "asc" },
-          include: {
-            question: {
-              include: {
-                answers: { orderBy: { orderIndex: "asc" } },
-                lesson: {
-                  select: {
-                    lessonNumber: true,
-                    title: true,
-                    chapter: { select: { romanNumber: true, title: true } },
-                  },
-                },
-              },
-            },
-          },
-        },
-      },
-      orderBy: { createdAt: "desc" },
-    }),
+    getEnrichedExams(),
     prisma.examTemplate.findMany({ orderBy: { createdAt: "desc" } }),
   ]);
 
